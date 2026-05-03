@@ -11,10 +11,10 @@ public class SetActiveUrlStatusUseCase {
     }
 
     public void execute(Long id, Boolean isActive) {
-        Url savedUrl = this.getUrlOrThrow(id);
-        savedUrl.setIsActive(isActive);
+        Url url = this.getUrlOrThrow(id);
+        url.setIsActive(isActive);
 
-        urlRepository.save(savedUrl);
+        urlRepository.save(url);
     }
 
 

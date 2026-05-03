@@ -3,10 +3,12 @@ package br.com.jmarcos.url_shortener.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import br.com.jmarcos.url_shortener.application.click.ClickTrackingGateway;
 import br.com.jmarcos.url_shortener.application.repository.UrlRepository;
 import br.com.jmarcos.url_shortener.application.usecase.url.RedirectUrlUseCase;
 import br.com.jmarcos.url_shortener.application.usecase.url.SetActiveUrlStatusUseCase;
 import br.com.jmarcos.url_shortener.application.usecase.url.ShortenUrlUseCase;
+import br.com.jmarcos.url_shortener.application.usecase.url.UpdateUrlUseCase;
 
 @Configuration
 public class BeanConfig {
@@ -16,12 +18,17 @@ public class BeanConfig {
     }
 
     @Bean
-    public RedirectUrlUseCase redirectUrlUseCase(UrlRepository repo) {
-        return new RedirectUrlUseCase(repo);
+    public RedirectUrlUseCase redirectUrlUseCase(UrlRepository repo, ClickTrackingGateway clickTrackingGateway) {
+        return new RedirectUrlUseCase(repo, clickTrackingGateway);
     }
 
     @Bean
     public SetActiveUrlStatusUseCase setActiveUrlStatusUseCase(UrlRepository repo) {
         return new SetActiveUrlStatusUseCase(repo);
+    }
+
+    @Bean
+    public UpdateUrlUseCase updateUrlUseCase(UrlRepository repo) {
+        return new UpdateUrlUseCase(repo);
     }
 }
