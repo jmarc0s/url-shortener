@@ -8,4 +8,6 @@ public interface UrlRepository {
     Url save(Url url);
 
     Optional<Url> findByShortCode(String shortCode);
+
+    Optional<Url> findById(Long id);
 }

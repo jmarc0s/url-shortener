@@ -31,5 +31,11 @@ public class UrlRepositoryImpl implements UrlRepository {
         return jpaRepository.findByShortCode(shortCode)
                 .map(UrlMapper::toDomain);
     }
+
+    @Override
+    public Optional<Url> findById(Long id) {
+        return jpaRepository.findById(id)
+            .map(UrlMapper::toDomain);
+    }
     
 }

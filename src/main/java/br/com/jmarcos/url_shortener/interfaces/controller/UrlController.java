@@ -1,17 +1,19 @@
 package br.com.jmarcos.url_shortener.interfaces.controller;
 
-import java.lang.ProcessBuilder.Redirect;
 import java.net.URI;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.jmarcos.url_shortener.application.usecase.url.RedirectUrlUseCase;
+import br.com.jmarcos.url_shortener.application.usecase.url.SetActiveUrlStatusUseCase;
 import br.com.jmarcos.url_shortener.application.usecase.url.ShortenUrlUseCase;
 import br.com.jmarcos.url_shortener.domain.Url;
 import br.com.jmarcos.url_shortener.interfaces.dto.url.ShortenUrlRequest;
@@ -24,10 +26,12 @@ public class UrlController {
     
     private final ShortenUrlUseCase shortenUrlUseCase;
     private final RedirectUrlUseCase redirectUseCase;
+    private final SetActiveUrlStatusUseCase setActiveUrlStatusUseCase;
 
-    public UrlController(ShortenUrlUseCase shortenUrlUseCase, RedirectUrlUseCase redirectUseCase) {
+    public UrlController(ShortenUrlUseCase shortenUrlUseCase, RedirectUrlUseCase redirectUseCase, SetActiveUrlStatusUseCase setActiveUrlStatusUseCase) {
         this.shortenUrlUseCase = shortenUrlUseCase;
         this.redirectUseCase = redirectUseCase;
+        this.setActiveUrlStatusUseCase = setActiveUrlStatusUseCase;
     }
 
     @PostMapping("/shorten")
@@ -47,6 +51,14 @@ public class UrlController {
                 .status(302)
                 .location(URI.create(url.getOriginalUrl()))
                 .build();
+    }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<Void> setStatus(@PathVariable Long id, @RequestParam(name = "is-active") Boolean isActive) {
+
+        this.setActiveUrlStatusUseCase.execute(id, isActive);
+
+        return ResponseEntity.noContent().build();
     }
 
 }

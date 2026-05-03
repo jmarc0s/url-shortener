@@ -19,7 +19,8 @@ public class ShortenUrlUseCase {
                 null,
                 originalUrl,
                 null,
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                true
         );
 
         Url savedUrl = urlRepository.save(url);

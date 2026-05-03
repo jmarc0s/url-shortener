@@ -8,14 +8,16 @@ public class Url {
     private String originalUrl;
     private String shortCode;
     private LocalDateTime createdAt;
+    private Boolean isActive;
 
     public Url() {}
 
-    public Url(Long id, String originalUrl, String shortCode, LocalDateTime createdAt) {
+    public Url(Long id, String originalUrl, String shortCode, LocalDateTime createdAt, Boolean isActive) {
         this.id = id;
         this.originalUrl = originalUrl;
         this.shortCode = shortCode;
         this.createdAt = createdAt;
+        this.isActive = isActive;
     }
 
     public Long getId() {
@@ -43,4 +45,11 @@ public class Url {
         this.createdAt = createdAt;
     }
 
+    public Boolean getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(Boolean isActive) {
+        this.isActive = isActive;
+    }
 }

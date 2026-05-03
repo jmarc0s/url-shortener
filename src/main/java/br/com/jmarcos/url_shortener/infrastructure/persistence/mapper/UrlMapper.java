@@ -10,7 +10,8 @@ public class UrlMapper {
             entity.getId(),
             entity.getOriginalUrl(),
             entity.getShortCode(),
-            entity.getCreatedAt()
+            entity.getCreatedAt(),
+            entity.getIsActive()
         );
     }
 
@@ -21,6 +22,7 @@ public class UrlMapper {
             .originalUrl(domain.getOriginalUrl())
             .shortCode(domain.getShortCode())
             .createdAt(domain.getCreatedAt())
+            .isActive(domain.getIsActive())
             .build();
     }
 }
