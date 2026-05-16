@@ -9,6 +9,7 @@ import br.com.jmarcos.url_shortener.application.usecase.url.RedirectUrlUseCase;
 import br.com.jmarcos.url_shortener.application.usecase.url.SetActiveUrlStatusUseCase;
 import br.com.jmarcos.url_shortener.application.usecase.url.ShortenUrlUseCase;
 import br.com.jmarcos.url_shortener.application.usecase.url.UpdateUrlUseCase;
+import br.com.jmarcos.url_shortener.infrastructure.cache.UrlCacheGateway;
 
 @Configuration
 public class BeanConfig {
@@ -18,8 +19,8 @@ public class BeanConfig {
     }
 
     @Bean
-    public RedirectUrlUseCase redirectUrlUseCase(UrlRepository repo, ClickTrackingGateway clickTrackingGateway) {
-        return new RedirectUrlUseCase(repo, clickTrackingGateway);
+    public RedirectUrlUseCase redirectUrlUseCase(UrlRepository repo, ClickTrackingGateway clickTrackingGateway, UrlCacheGateway urlCacheGateway) {
+        return new RedirectUrlUseCase(repo, clickTrackingGateway, urlCacheGateway);
     }
 
     @Bean
@@ -28,7 +29,7 @@ public class BeanConfig {
     }
 
     @Bean
-    public UpdateUrlUseCase updateUrlUseCase(UrlRepository repo) {
-        return new UpdateUrlUseCase(repo);
+    public UpdateUrlUseCase updateUrlUseCase(UrlRepository repo, UrlCacheGateway urlCacheGateway) {
+        return new UpdateUrlUseCase(repo, urlCacheGateway);
     }
 }
