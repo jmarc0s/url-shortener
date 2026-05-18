@@ -1,5 +1,6 @@
 package br.com.jmarcos.url_shortener.application.usecase.url;
 
+import br.com.jmarcos.url_shortener.application.exceptions.ResourceNotFoundException;
 import br.com.jmarcos.url_shortener.application.repository.UrlRepository;
 import br.com.jmarcos.url_shortener.domain.Url;
 
@@ -20,6 +21,6 @@ public class SetActiveUrlStatusUseCase {
 
     private Url getUrlOrThrow(Long id) {
         return this.urlRepository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Not found"));
+            .orElseThrow(() -> new ResourceNotFoundException("Not found"));
     }
 }

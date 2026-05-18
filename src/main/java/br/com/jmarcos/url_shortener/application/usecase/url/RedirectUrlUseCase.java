@@ -3,6 +3,7 @@ package br.com.jmarcos.url_shortener.application.usecase.url;
 import java.time.LocalDateTime;
 
 import br.com.jmarcos.url_shortener.application.click.ClickTrackingGateway;
+import br.com.jmarcos.url_shortener.application.exceptions.ResourceNotFoundException;
 import br.com.jmarcos.url_shortener.application.repository.UrlRepository;
 import br.com.jmarcos.url_shortener.domain.Click;
 import br.com.jmarcos.url_shortener.domain.Url;
@@ -34,7 +35,7 @@ public class RedirectUrlUseCase {
 
     private String findInDatabaseOrThrow(String shortCode, String ipAddress, String userAgent) {
         Url foundUrl = urlRepository.findByShortCode(shortCode)
-            .orElseThrow(() -> new RuntimeException("URL not found"));
+            .orElseThrow(() -> new ResourceNotFoundException("URL not found"));
 
         clickTrackingGateway.track(new Click(
             null,
