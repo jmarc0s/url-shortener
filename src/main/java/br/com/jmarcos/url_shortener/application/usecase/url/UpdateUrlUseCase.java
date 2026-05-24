@@ -14,7 +14,7 @@ public class UpdateUrlUseCase {
         this.urlCacheGateway = urlCacheGateway;
     }
 
-    public Url execute(Long id,String originalUrl) {
+    public Url execute(Long id, String originalUrl) {
         Url url = this.getUrlOrThrow(id);
 
         url.setOriginalUrl(originalUrl);
